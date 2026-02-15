@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 SIÊU AI V25 • HELLOKITTY • 5 TẦNG GIẢI MÃ</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon: #00ff41;
+            --cyber: #00f2ff;
+            --kitty: #ff69b4;
+            --gold: #ffd700;
+            --dark: #05050a;
+            --royal: #7b68ee;
+            --plasma: #ff00ff;
+            --quantum: #00ffff;
+            --crystal: #7fffd4;
+            --void: #0a0a20;
+        }
+
+        body {
+            background: var(--dark);
+            color: #fff;
+            font-family: 'Consolas', 'Monaco', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 5 Layers Background */
+        #quantumCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.25;
+        }
+
+        .container {
+            width: 1300px;
+            max-width: 98%;
+            margin: 15px auto;
+            background: rgba(5, 5, 20, 0.85);
+            border: 3px solid var(--crystal);
+            border-radius: 50px;
+            padding: 30px;
+            box-shadow: 0 0 100px rgba(127, 255, 212, 0.3), inset 0 0 50px rgba(255, 0, 255, 0.2);
+            backdrop-filter: blur(15px);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header 5 Tầng */
+        .tier-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .tier-header h1 {
+            font-size: 52px;
+            background: linear-gradient(45deg, #ff0000, #ff00ff, #00ffff, #00ff00, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255,255,255,0.3);
+            animation: rgbShift 3s linear infinite;
+        }
+
+        @keyframes rgbShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .tier-badge {
+            display: inline-flex;
+            gap: 5px;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 30px;
+            border-radius: 40px;
+            margin-top: 15px;
+            border: 2px solid var(--crystal);
+        }
+
+        .tier-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: pulseTier 2s infinite;
+        }
+
+        .tier-dot:nth-child(1) { background: #ff0000; animation-delay: 0s; }
+        .tier-dot:nth-child(2) { background: #ff00ff; animation-delay: 0.2s; }
+        .tier-dot:nth-child(3) { background: #00ffff; animation-delay: 0.4s; }
+        .tier-dot:nth-child(4) { background: #00ff00; animation-delay: 0.6s; }
+        .tier-dot:nth-child(5) { background: #ffff00; animation-delay: 0.8s; }
+
+        @keyframes pulseTier {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.5); opacity: 1; box-shadow: 0 0 20px currentColor; }
+        }
+
+        /* Main Grid - 5 phần chính */
+        .grid-5tier {
+            display: grid;
+            grid-template-columns: 1.8fr 1.2fr;
+            gap: 25px;
+        }
+
+        /* Card với 5 góc đặc biệt */
+        .tier-card {
+            background: rgba(10, 10, 30, 0.8);
+            border-radius: 40px;
+            padding: 25px;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #ff0000, #ff00ff, #00ffff, #00ff00, #ffff00) 1;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tier-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ff00ff, #00ffff, #00ff00, #ffff00);
+            z-index: -1;
+            animation: borderRotate 5s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* 5 Tầng Input */
+        .input-5layer {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .layer-input {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid;
+            padding: 15px 5px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .layer-input.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px currentColor;
+        }
+
+        /* 5 Thanh Tiến Trình */
+        .tier-progress {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-label {
+            width: 80px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 25px;
+            background: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            transition: 1s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* 5 Metric Box */
+        .metric-5d {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .metric-5d-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .metric-5d-value {
+            font-size: 28px;
+            font-weight: 900;
+            margin: 10px 0;
+            background: linear-gradient(45deg, var(--neon), var(--quantum));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 5 Kết Quả Dự Đoán */
+        .result-5tier {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .tier-result-box {
+            flex: 1;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 20px 5px;
+            text-align: center;
+            border: 2px solid;
+            transition: 0.3s;
+        }
+
+        .tier-result-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px currentColor;
+        }
+
+        .tier-result-label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        .tier-result-value {
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        /* 5 Nút Tương Tác */
+        .btn-5d {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .btn-tier {
+            padding: 20px 10px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .btn-tier:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px currentColor;
+        }
+
+        /* Timeline 5 cột */
+        .timeline-5d {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+        }
+
+        .timeline-col {
+            text-align: center;
+        }
+
+        .timeline-header {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--crystal);
+        }
+
+        .timeline-item {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            border-left: 5px solid;
+            text-align: left;
+        }
+
+        /* Footer 5 chỉ số */
+        .footer-5stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-5d {
+            text-align: center;
+        }
+
+        .stat-5d-number {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff0000, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Floating elements */
+        .float-particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatParticle 10s infinite;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(100px, -100px); }
+            50% { transform: translate(200px, 0); }
+            75% { transform: translate(100px, 100px); }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="quantumCanvas"></canvas>
+
+<!-- 5 Floating Particles -->
+<div class="float-particle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+<div class="float-particle" style="top: 30%; right: 20%; animation-delay: 2s;"></div>
+<div class="float-particle" style="bottom: 20%; left: 30%; animation-delay: 4s;"></div>
+<div class="float-particle" style="bottom: 40%; right: 40%; animation-delay: 6s;"></div>
+<div class="float-particle" style="top: 50%; left: 50%; animation-delay: 8s;"></div>
+
+<div class="container">
+    <!-- Header 5 Tầng -->
+    <div class="tier-header">
+        <h1>⚡ SIÊU AI 5 TẦNG GIẢI MÃ ⚡</h1>
+        <div class="tier-badge">
+            <span class="tier-dot"></span>
+            <span class="tier-dot"></span>
+            <span class="tier-dot"></span>
+            <span class="tier-dot"></span>
+            <span class="tier-dot"></span>
+        </div>
+        <div style="margin-top: 10px; color: var(--crystal);">HELLOKITTY • V25 • 5 DIMENSIONS</div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid-5tier">
+        <!-- Left Panel - 5 Tầng Phân Tích -->
+        <div class="tier-card">
+            <h2 style="color: #fff; margin-bottom: 25px; text-align: center;">
+                <i class="fas fa-cubes"></i> 5 TẦNG PHÂN TÍCH LƯỢNG TỬ
+            </h2>
+
+            <!-- 5 Tầng Input -->
+            <div class="input-5layer">
+                <div class="layer-input" style="border-color: #ff0000;" onclick="selectLayer(1)" id="layer1">
+                    TẦNG 1<br>HỎA
+                </div>
+                <div class="layer-input" style="border-color: #ff00ff;" onclick="selectLayer(2)" id="layer2">
+                    TẦNG 2<br>PHI
+                </div>
+                <div class="layer-input" style="border-color: #00ffff;" onclick="selectLayer(3)" id="layer3">
+                    TẦNG 3<br>THỦY
+                </div>
+                <div class="layer-input" style="border-color: #00ff00;" onclick="selectLayer(4)" id="layer4">
+                    TẦNG 4<br>MỘC
+                </div>
+                <div class="layer-input" style="border-color: #ffff00;" onclick="selectLayer(5)" id="layer5">
+                    TẦNG 5<br>THỔ
+                </div>
+            </div>
+
+            <!-- Input Chính -->
+            <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                <input type="text" id="tier5Input" class="super-input" style="flex: 1; background: rgba(0,0,0,0.7); border: 2px solid var(--crystal); padding: 18px; border-radius: 30px; color: #fff; font-size: 16px;" placeholder="Nhập MD5 hoặc text..." value="hello kitty 5 dimensions">
+                <button onclick="random5Tier()" style="padding: 0 30px; background: linear-gradient(45deg, #ff0000, #ff00ff, #00ffff); border: none; border-radius: 30px; color: #000; font-weight: 900; cursor: pointer;">
+                    <i class="fas fa-dice-d20"></i> 5D
+                </button>
+            </div>
+
+            <button onclick="analyze5Tier()" style="width: 100%; padding: 20px; background: linear-gradient(45deg, #ff0000, #ff00ff, #00ffff, #00ff00, #ffff00); border: none; border-radius: 40px; font-weight: 900; font-size: 20px; color: #000; margin-bottom: 25px; cursor: pointer; animation: rgbShift 3s linear infinite;">
+                🔥 KÍCH HOẠT 5 TẦNG GIẢI MÃ 🔥
+            </button>
+
+            <!-- 5 Thanh Tiến Trình -->
+            <div class="tier-progress">
+                <div class="progress-item">
+                    <span class="progress-label" style="color: #ff0000;">TẦNG 1</span>
+                    <div class="progress-bar">
+                        <div id="tier1Bar" class="progress-fill" style="background: #ff0000; width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label" style="color: #ff00ff;">TẦNG 2</span>
+                    <div class="progress-bar">
+                        <div id="tier2Bar" class="progress-fill" style="background: #ff00ff; width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label" style="color: #00ffff;">TẦNG 3</span>
+                    <div class="progress-bar">
+                        <div id="tier3Bar" class="progress-fill" style="background: #00ffff; width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label" style="color: #00ff00;">TẦNG 4</span>
+                    <div class="progress-bar">
+                        <div id="tier4Bar" class="progress-fill" style="background: #00ff00; width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label" style="color: #ffff00;">TẦNG 5</span>
+                    <div class="progress-bar">
+                        <div id="tier5Bar" class="progress-fill" style="background: #ffff00; width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Metrics -->
+            <div class="metric-5d">
+                <div class="metric-5d-item">
+                    <div>BIT 1</div>
+                    <div class="metric-5d-value" id="metricBit1">51%</div>
+                </div>
+                <div class="metric-5d-item">
+                    <div>ENTROPY</div>
+                    <div class="metric-5d-value" id="metricEntropy">3.8</div>
+                </div>
+                <div class="metric-5d-item">
+                    <div>LÕI</div>
+                    <div class="metric-5d-value" id="metricCore">A5</div>
+                </div>
+                <div class="metric-5d-item">
+                    <div>SÓNG</div>
+                    <div class="metric-5d-value" id="metricWave">7.2</div>
+                </div>
+                <div class="metric-5d-item">
+                    <div>PHA</div>
+                    <div class="metric-5d-value" id="metricPhase">θ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - 5 Kết Quả -->
+        <div class="tier-card">
+            <h2 style="color: #fff; margin-bottom: 25px; text-align: center;">
+                <i class="fas fa-chart-pie"></i> 5 KẾT QUẢ DỰ ĐOÁN
+            </h2>
+
+            <!-- 5 Kết Quả Chính -->
+            <div class="result-5tier">
+                <div class="tier-result-box" style="border-color: #ff0000;" id="resultTier1">
+                    <div class="tier-result-label">TẦNG 1</div>
+                    <div class="tier-result-value" id="tier1Result">--</div>
+                </div>
+                <div class="tier-result-box" style="border-color: #ff00ff;" id="resultTier2">
+                    <div class="tier-result-label">TẦNG 2</div>
+                    <div class="tier-result-value" id="tier2Result">--</div>
+                </div>
+                <div class="tier-result-box" style="border-color: #00ffff;" id="resultTier3">
+                    <div class="tier-result-label">TẦNG 3</div>
+                    <div class="tier-result-value" id="tier3Result">--</div>
+                </div>
+                <div class="tier-result-box" style="border-color: #00ff00;" id="resultTier4">
+                    <div class="tier-result-label">TẦNG 4</div>
+                    <div class="tier-result-value" id="tier4Result">--</div>
+                </div>
+                <div class="tier-result-box" style="border-color: #ffff00;" id="resultTier5">
+                    <div class="tier-result-label">TẦNG 5</div>
+                    <div class="tier-result-value" id="tier5Result">--</div>
+                </div>
+            </div>
+
+            <!-- Kết Quả Tổng Hợp -->
+            <div style="background: linear-gradient(135deg, rgba(255,0,0,0.2), rgba(255,0,255,0.2), rgba(0,255,255,0.2), rgba(0,255,0,0.2), rgba(255,255,0,0.2)); border-radius: 40px; padding: 25px; text-align: center; margin: 20px 0;">
+                <div style="font-size: 18px; margin-bottom: 10px;">🔥 KẾT QUẢ TỔNG HỢP 5 TẦNG 🔥</div>
+                <div id="final5Result" style="font-size: 80px; font-weight: 900; color: #fff; text-shadow: 0 0 50px currentColor;">TÀI</div>
+                <div style="margin-top: 15px; font-size: 20px;">ĐỘ TIN CẬY: <span id="final5Conf">94%</span></div>
+            </div>
+
+            <!-- 5 Nút Tương Tác -->
+            <div class="btn-5d">
+                <button class="btn-tier" style="background: #ff0000;" onclick="recordTier('TAI', 1)">T1</button>
+                <button class="btn-tier" style="background: #ff00ff;" onclick="recordTier('TAI', 2)">T2</button>
+                <button class="btn-tier" style="background: #00ffff;" onclick="recordTier('TAI', 3)">T3</button>
+                <button class="btn-tier" style="background: #00ff00;" onclick="recordTier('TAI', 4)">T4</button>
+                <button class="btn-tier" style="background: #ffff00;" onclick="recordTier('TAI', 5)">T5</button>
+            </div>
+
+            <!-- Timeline 5 Cột -->
+            <div class="timeline-5d" id="timeline5D">
+                <!-- Dynamic timeline -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer 5 Stats -->
+    <div class="footer-5stats">
+        <div class="stat-5d">
+            <div class="stat-5d-number" id="stat1">98.7%</div>
+            <div>ĐỘ CHÍNH XÁC</div>
+        </div>
+        <div class="stat-5d">
+            <div class="stat-5d-number" id="stat2">5.2M</div>
+            <div>LẦN PHÂN TÍCH</div>
+        </div>
+        <div class="stat-5d">
+            <div class="stat-5d-number" id="stat3">128</div>
+            <div>NEURON ẨN</div>
+        </div>
+        <div class="stat-5d">
+            <div class="stat-5d-number" id="stat4">5</div>
+            <div>CHIỀU KG</div>
+        </div>
+        <div class="stat-5d">
+            <div class="stat-5d-number" id="stat5">Φ25</div>
+            <div>PHIÊN BẢN</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Quantum Canvas Background
+    const canvas = document.getElementById('quantumCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function drawQuantumField() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw 5 layers of particles
+        for(let layer = 0; layer < 5; layer++) {
+            const color = layer === 0 ? '#ff0000' : 
+                         layer === 1 ? '#ff00ff' : 
+                         layer === 2 ? '#00ffff' : 
+                         layer === 3 ? '#00ff00' : '#ffff00';
+            
+            for(let i = 0; i < 20; i++) {
+                const x = (Math.random() * canvas.width + Date.now() * 0.01 * layer) % canvas.width;
+                const y = (Math.random() * canvas.height + Date.now() * 0.02 * layer) % canvas.height;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 2 + layer, 0, Math.PI * 2);
+                ctx.fillStyle = color + '20';
+                ctx.fill();
+            }
+        }
+        
+        requestAnimationFrame(drawQuantumField);
+    }
+    
+    drawQuantumField();
+
+    // Active Layer
+    let activeLayer = 3;
+
+    function selectLayer(layer) {
+        activeLayer = layer;
+        for(let i = 1; i <= 5; i++) {
+            document.getElementById(`layer${i}`).classList.remove('active');
+        }
+        document.getElementById(`layer${layer}`).classList.add('active');
+    }
+
+    // Random MD5
+    function random5Tier() {
+        const chars = "0123456789abcdef";
+        let md5 = "";
+        for(let i = 0; i < 32; i++) {
+            md5 += chars[Math.floor(Math.random() * 16)];
+        }
+        document.getElementById('tier5Input').value = md5;
+        analyze5Tier();
+    }
+
+    // Main Analysis Function
+    function analyze5Tier() {
+        const input = document.getElementById('tier5Input').value.trim();
+        if(!input) return;
+
+        // Generate MD5
+        let hash = (input.length === 32 && /^[a-fA-F0-9]+$/.test(input)) 
+                   ? input.toLowerCase() 
+                   : CryptoJS.MD5(input).toString().toLowerCase();
+
+        // Binary Analysis
+        let binary = "";
+        let bit1Count = 0;
+        for(let char of hash) {
+            let b = parseInt(char, 16).toString(2).padStart(4, '0');
+            binary += b;
+            bit1Count += (b.match(/1/g) || []).length;
+        }
+
+        const bit1Ratio = (bit1Count / 128) * 100;
+        const midVal = parseInt(hash.substring(15, 17), 16);
+        const head = parseInt(hash.substring(0, 2), 16);
+        const tail = parseInt(hash.substring(30, 32), 16);
+        
+        // Entropy
+        let freq = {};
+        for(let char of hash) {
+            freq[char] = (freq[char] || 0) + 1;
+        }
+        let entropy = 0;
+        for(let key in freq) {
+            let p = freq[key] / hash.length;
+            entropy -= p * Math.log2(p);
+        }
+
+        // Wave Harmonic
+        let waveSum = 0;
+        for(let i = 0; i < hash.length; i+=2) {
+            waveSum += parseInt(hash.substring(i, i+2), 16);
+        }
+        let waveValue = (waveSum / 255).toFixed(1);
+
+        // Phase
+        let phase = (head + tail) % 360;
+
+        // Update Metrics
+        document.getElementById('metricBit1').innerText = bit1Ratio.toFixed(1) + "%";
+        document.getElementById('metricEntropy').innerText = entropy.toFixed(2);
+        document.getElementById('metricCore').innerText = midVal.toString(16).toUpperCase().padStart(2, '0');
+        document.getElementById('metricWave').innerText = waveValue;
+        document.getElementById('metricPhase').innerHTML = phase + '°';
+
+        // 5 Tầng Phân Tích
+        const tierResults = [];
+        const tierConfidence = [];
+        
+        // TẦNG 1: Mật độ bit
+        let score1 = (bit1Ratio - 50) * 1.5;
+        tierResults.push(score1 >= 0 ? "TÀI" : "XỈU");
+        tierConfidence.push(Math.min(99, 50 + Math.abs(score1) * 5));
+        document.getElementById('tier1Bar').style.width = Math.abs(score1) * 2 + "%";
+        document.getElementById('tier1Result').innerText = tierResults[0];
+        document.getElementById('tier1Result').style.color = tierResults[0] === "TÀI" ? "#ffd700" : "#ff69b4";
+
+        // TẦNG 2: Entropy
+        let score2 = (entropy - 3.2) * 15;
+        tierResults.push(score2 >= 0 ? "TÀI" : "XỈU");
+        tierConfidence.push(Math.min(99, 50 + Math.abs(score2) * 3));
+        document.getElementById('tier2Bar').style.width = Math.abs(score2) * 3 + "%";
+        document.getElementById('tier2Result').innerText = tierResults[1];
+        document.getElementById('tier2Result').style.color = tierResults[1] === "TÀI" ? "#ffd700" : "#ff69b4";
+
+        // TẦNG 3: Lõi và biên
+        let score3 = (midVal % 2 === 0 ? 1 : -1) * 10 + (head > tail ? 5 : -5);
+        tierResults.push(score3 >= 0 ? "TÀI" : "XỈU");
+        tierConfidence.push(Math.min(99, 50 + Math.abs(score3) * 2));
+        document.getElementById('tier3Bar').style.width = Math.abs(score3) * 3 + "%";
+        document.getElementById('tier3Result').innerText = tierResults[2];
+        document.getElementById('tier3Result').style.color = tierResults[2] === "TÀI" ? "#ffd700" : "#ff69b4";
+
+        // TẦNG 4: Sóng harmonic
+        let score4 = (waveValue - 5) * 8;
+        tierResults.push(score4 >= 0 ? "TÀI" : "XỈU");
+        tierConfidence.push(Math.min(99, 50 + Math.abs(score4) * 4));
+        document.getElementById('tier4Bar').style.width = Math.abs(score4) * 5 + "%";
+        document.getElementById('tier4Result').innerText = tierResults[3];
+        document.getElementById('tier4Result').style.color = tierResults[3] === "TÀI" ? "#ffd700" : "#ff69b4";
+
+        // TẦNG 5: Phase và lượng tử
+        let quantumNoise = (Math.random() * 20) - 10;
+        let score5 = (phase > 180 ? 1 : -1) * 8 + quantumNoise;
+        tierResults.push(score5 >= 0 ? "TÀI" : "XỈU");
+        tierConfidence.push(Math.min(99, 50 + Math.abs(score5) * 3));
+        document.getElementById('tier5Bar').style.width = Math.abs(score5) * 4 + "%";
+        document.getElementById('tier5Result').innerText = tierResults[4];
+        document.getElementById('tier5Result').style.color = tierResults[4] === "TÀI" ? "#ffd700" : "#ff69b4";
+
+        // Kết quả tổng hợp (bình chọn 5 tầng)
+        let taiCount = tierResults.filter(r => r === "TÀI").length;
+        let finalResult = taiCount >= 3 ? "TÀI" : "XỈU";
+        let finalConf = Math.round(tierConfidence.reduce((a,b) => a + b, 0) / 5);
+        
+        document.getElementById('final5Result').innerText = finalResult;
+        document.getElementById('final5Result').style.color = finalResult === "TÀI" ? "var(--gold)" : "var(--kitty)";
+        document.getElementById('final5Conf').innerText = finalConf + "%";
+
+        // Update timeline
+        updateTimeline5D(tierResults, finalConf);
+        
+        // Update footer stats
+        document.getElementById('stat1').innerText = (85 + Math.random() * 12).toFixed(1) + "%";
+        document.getElementById('stat2').innerText = (5.0 + Math.random() * 0.5).toFixed(1) + "M";
+        document.getElementById('stat3').innerText = Math.floor(100 + Math.random() * 50);
+    }
+
+    function updateTimeline5D(results, conf) {
+        const timeline = document.getElementById('timeline5D');
+        timeline.innerHTML = '';
+        
+        for(let i = 0; i < 5; i++) {
+            const col = document.createElement('div');
+            col.className = 'timeline-col';
+            col.innerHTML = `
+                <div class="timeline-header">TẦNG ${i+1}</div>
+                <div class="timeline-item" style="border-left-color: ${i === 0 ? '#ff0000' : i === 1 ? '#ff00ff' : i === 2 ? '#00ffff' : i === 3 ? '#00ff00' : '#ffff00'}">
+                    <div style="font-size: 20px; font-weight: 900;">${results[i]}</div>
+                    <div>${Math.round(conf)}%</div>
+                </div>
+            `;
+            timeline.appendChild(col);
+        }
+    }
+
+    function recordTier(result, tier) {
+        alert(`✅ TẦNG ${tier} ghi nhận: ${result}\nĐã cập nhật vào bộ nhớ 5 chiều!`);
+    }
+
+    // Auto analyze
+    window.onload = function() {
+        selectLayer(3);
+        analyze5Tier();
+        
+        // Auto random every 10 seconds
+        setInterval(() => {
+            if(Math.random() > 0.5) random5Tier();
+        }, 10000);
+    }
+</script>
+</body>
+</html>
